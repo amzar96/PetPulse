@@ -8,11 +8,12 @@ from src.shared.models.enums import UserRole
 logger = logging.getLogger(__name__)
 
 
-def get_user_by_email(db: Session, email: str) -> User | None:
+def get_user_by_email_and_role(db: Session, email: str, role: UserRole) -> User | None:
     return (
         db.query(User)
         .filter(
             User.email == email,
+            User.role == role,
             User.is_deleted == False,  # noqa: E712
         )
         .first()
@@ -20,7 +21,7 @@ def get_user_by_email(db: Session, email: str) -> User | None:
 
 
 def get_or_create_user(db: Session, userinfo: dict[str, str], role: UserRole = UserRole.OWNER) -> User:
-    user = get_user_by_email(db, userinfo["email"])
+    user = get_user_by_email_and_role(db, userinfo["email"], role)
     if user:
         return user
 

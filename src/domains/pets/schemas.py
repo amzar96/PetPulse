@@ -1,4 +1,4 @@
-from datetime import datetime
+import datetime
 
 from pydantic import BaseModel
 
@@ -8,6 +8,9 @@ class PetCreate(BaseModel):
     species: str
     breed: str | None = None
     age: int | None = None
+    date_of_birth: datetime.date | None = None
+    diet: str | None = None
+    medical: str | None = None
     special_instructions: str | None = None
 
 
@@ -16,6 +19,9 @@ class PetUpdate(BaseModel):
     species: str | None = None
     breed: str | None = None
     age: int | None = None
+    date_of_birth: datetime.date | None = None
+    diet: str | None = None
+    medical: str | None = None
     special_instructions: str | None = None
 
 
@@ -25,8 +31,11 @@ class PetResponse(BaseModel):
     species: str
     breed: str | None
     age: int | None
+    date_of_birth: datetime.date | None = None
+    diet: str | None = None
+    medical: str | None = None
     special_instructions: str | None
     owner_id: str
-    created_at: datetime
+    created_at: datetime.datetime
 
     model_config = {"from_attributes": True}

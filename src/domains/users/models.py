@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Enum
+from sqlalchemy import Enum, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.shared.models.base import Base, CoreModel
@@ -16,9 +16,10 @@ if TYPE_CHECKING:
 
 class User(CoreModel, Base):
     __tablename__ = "users"
+    __table_args__ = (UniqueConstraint("email", "role", name="uq_users_email_role"),)
 
     full_name: Mapped[str] = mapped_column(index=True)
-    email: Mapped[str] = mapped_column(unique=True, index=True)
+    email: Mapped[str] = mapped_column(index=True)
     phone: Mapped[str | None] = mapped_column(default=None)
     bio: Mapped[str | None] = mapped_column(default=None)
     location: Mapped[str | None] = mapped_column(default=None)

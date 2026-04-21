@@ -10,6 +10,7 @@ class UserUpdate(BaseModel):
     phone: str | None = None
     bio: str | None = None
     location: str | None = None
+    role: UserRole | None = None
 
 
 class UserResponse(BaseModel):

@@ -1,4 +1,4 @@
-.PHONY: install run migrate migration test lint format build
+.PHONY: install run migrate migration test lint format build backfill-booking-totals
 
 install:
 	uv sync
@@ -23,3 +23,15 @@ format:
 
 build:
 	docker build -t petpulse:latest .
+
+backfill-booking-totals:
+	uv run python scripts/backfill_booking_totals.py
+
+compose-up:
+	docker compose up --build -d
+
+compose-down:
+	docker compose down
+
+compose-logs:
+	docker compose logs -f

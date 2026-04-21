@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 
 from src.domains.users.models import User
 from src.domains.users.schemas import UserUpdate
+from src.shared.models.enums import UserRole
 
 logger = logging.getLogger(__name__)
 
@@ -34,3 +35,12 @@ class UserService:
         self.db.refresh(user)
         logger.info("user updated", extra={"user_id": user.id})
         return user
+
+    def list_by_role(self, role: UserRole, page: int = 1, page_size: int = 20) -> tuple[list[User], int]:
+        query = (
+            self.db.query(User)
+            .filter(User.role == role, User.is_deleted == False)  # noqa: E712
+        )
+        total = query.count()
+        users = query.offset((page - 1) * page_size).limit(page_size).all()
+        return users, total

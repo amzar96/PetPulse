@@ -37,18 +37,24 @@ def create_app() -> FastAPI:
     )
 
     from src.domains.auth.router import router as auth_router
+    from src.domains.admin.router import router as admin_router
     from src.domains.bookings.router import router as bookings_router
+    from src.domains.notifications.router import router as notifications_router
     from src.domains.pets.router import router as pets_router
     from src.domains.services.router import router as services_router
     from src.domains.tasks.router import router as tasks_router
     from src.domains.users.router import router as users_router
+    from src.domains.reviews.router import router as reviews_router
 
     app.include_router(auth_router, prefix="/api/v1")
+    app.include_router(admin_router, prefix="/api/v1")
     app.include_router(users_router, prefix="/api/v1")
     app.include_router(pets_router, prefix="/api/v1")
     app.include_router(services_router, prefix="/api/v1")
     app.include_router(bookings_router, prefix="/api/v1")
+    app.include_router(notifications_router, prefix="/api/v1")
     app.include_router(tasks_router, prefix="/api/v1")
+    app.include_router(reviews_router, prefix="/api/v1")
 
     @app.get("/health")
     async def health_check() -> dict[str, str]:

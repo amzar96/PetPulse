@@ -14,6 +14,8 @@ from src.domains.pets import models as pets_models  # noqa: F401
 from src.domains.services import models as services_models  # noqa: F401
 from src.domains.tasks import models as tasks_models  # noqa: F401
 from src.domains.users import models as users_models  # noqa: F401
+from src.domains.notifications import models as notifications_models  # noqa: F401
+from src.domains.reviews import models as reviews_models  # noqa: F401
 
 config = context.config
 
